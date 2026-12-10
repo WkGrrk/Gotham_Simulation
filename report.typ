@@ -187,7 +187,8 @@
 </svg>
 ```.text), format: "svg", width: 100%, alt: "Daily vacancies and cumulative vacant post-days under frozen hiring, filling the original establishment, and population-linked expansion. Frozen hiring and expansion cross on day 32.23 for daily vacancies and day 49.28 for cumulative vacancy burden.")
 #let src(target, n) = link(target)[\[#n\]]
-#let computational-revision = "bb0174576c688f265291b20b5ea943e517ab0903"
+#let computational-revision = "f291376d35d1bbb17ad3e740afe6572ec1713518"
+#let notebook-url = project-url + "/blob/" + computational-revision + "/Gotham.nb"
 
 #pagebreak()
 #set page(margin: (x: 25mm, top: 22mm, bottom: 23mm))
@@ -355,7 +356,7 @@ By day 180, filling the original 100 posts yields 99.23 serving officers. Expans
 #figure(plot("figures/training-trajectories.svg", "Early graduation and whole-window vacant post-days for three training means"),
   caption: [Training under one population-linked establishment, full initial staffing and an empty single-stage queue. A marks day 8 and B gives cumulative vacant post-days. Lengthening mean training from 15 to 60 days adds 137.12 vacant post-days over 180 days and 6.16 minutes below the street-control threshold. Notebook objects `trainingRuns` and `staffTiming`.]) <fig-training>
 
-The comparison across hiring policies changes the target itself. We next hold the expanding target path fixed and vary the training mean. Even at the 15-day mean, the model has produced only 0.016 graduates by day 8 (@fig-training, A). Consequently, lengthening the mean to 60 days adds just 6.16 minutes below the street-control threshold, yet raises cumulative vacancies from 106.50 to 243.62 post-days (@tab-time). The #link(project-url)[training selector] in notebook §4 shows the early patrol curves nearly coinciding before serving headcounts separate. At an equal 30-day mean, two training stages add 6.46 vacant post-days with the shock and 6.41 without it. Much of this change is common to both runs, leaving a change of only 0.049 post-days in the effect attributed to the shock (@tab-shape).
+The comparison across hiring policies changes the target itself. We next hold the expanding target path fixed and vary the training mean. Even at the 15-day mean, the model has produced only 0.016 graduates by day 8 (@fig-training, A). Consequently, lengthening the mean to 60 days adds just 6.16 minutes below the street-control threshold, yet raises cumulative vacancies from 106.50 to 243.62 post-days (@tab-time). The #link(notebook-url)[training selector] in notebook §4 shows the early patrol curves nearly coinciding before serving headcounts separate. At an equal 30-day mean, two training stages add 6.46 vacant post-days with the shock and 6.41 without it. Much of this change is common to both runs, leaving a change of only 0.049 post-days in the effect attributed to the shock (@tab-shape).
 
 To see how the initial queue affects early graduations, both initial queue conditions in the two-stage comparison start with one vacancy and 99 serving officers on the same expansion path. Extending mean training from 15 to 60 days adds 57 minutes below threshold with an empty queue and 227 minutes with one trainee already in stage two (@fig-pipeline and @tab-pipeline). The corresponding increases in vacant post-days are 200.11 and 178.66. The late trainee already reserves the vacant post. The two starting queues differ in both occupancy and stage. The result applies to a change that also alters the remaining wait of existing trainees.
 
@@ -384,7 +385,7 @@ The model uses citywide continuous stocks and synthetic rates. Dated injury spel
 
 #heading(numbering: none)[Code availability]
 
-The #link(project-url)[Wolfram notebook] contains the simulations and scenario registry. #link(<app-replay>)[Appendix A.4] gives the replay instructions and identifies the series used for the paired integrals and hiring-policy crossings.
+The #link(notebook-url)[Wolfram notebook] contains the simulations and scenario registry. #link(<app-replay>)[Appendix A.4] gives the replay instructions and identifies the series used for the paired integrals and hiring-policy crossings.
 
 #pagebreak(weak: true)
 #set text(size: 10pt)
@@ -458,9 +459,9 @@ Together with @eq-duty, these equations advance the dynamic model. Summing the e
 
 #heading(level: 2, numbering: none)[A.4 Computational reproduction] <app-replay>
 
-Open #link(project-url)[`Gotham.nb`] from the computational revision #raw(computational-revision.slice(0, 7)) with its companion documents and `figures/` directory. Evaluate the notebook in a fresh Wolfram 15.0.1 kernel (Windows 64-bit). The replay passes 71 model checks, ten document checks and five checks on the reported calculations.
+Open #link(notebook-url)[`Gotham.nb`] from the computational revision #raw(computational-revision.slice(0, 7)) with its companion documents and `figures/` directory. Evaluate the notebook in a fresh Wolfram 15.0.1 kernel (Windows 64-bit). The replay passes 71 model checks, six document checks and five checks on the reported calculations.
 
-For @fig-staff, subtract `run["series"]["vacancyDays"][t]` for `staffingBaseRun` from the same series for `staffingShockRun`. The excess is 0, 0.30397 and 3.95686 vacant post-days at day zero, confirmation and day 180. Notebook §4 defines `exportStaffingReportFigure[path]` using `figures/render_staffing.wl`. Set the output path to `figures/staffing.png` under the notebook directory. `staffingPolicyCrossings` reproduces @fig-hiring, `commonStaffingTargets` gives the common-target comparison and `policyRefinementContrast` reproduces the four-run accuracy check.
+For @fig-staff, subtract `run["series"]["vacancyDays"][t]` for `staffingBaseRun` from the same series for `staffingShockRun`. The excess is 0, 0.30397 and 3.95686 vacant post-days at day zero, confirmation and day 180. Notebook §4 defines `exportStaffingReportFigure[path]` using `figures/render_staffing.wl`. Set the output path to `figures/staffing.png` under the notebook directory. `staffingPolicyCrossings` reproduces the two crossing times marked in @fig-hiring. `commonStaffingTargets` gives the common-target comparison and `policyRefinementContrast` reproduces the four-run accuracy check.
 
 #pagebreak(weak: true)
 #set text(size: 11pt)
