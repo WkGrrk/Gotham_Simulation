@@ -4,6 +4,8 @@ Can street control recover while police posts are still vacant? This Wolfram Mat
 
 [Open the Mathematica notebook](./Gotham.nb) · [Read the research plan (中文)](./GOTHAM_PROJECT_PLAN.md)
 
+Injury leave reduces the healthy pool while the officer retains a post. Medical retirement creates a vacancy, and a trainee can reserve that vacancy weeks before becoming available for deployment.
+
 ## What the simulations compare
 
 - **Time on injury leave.** The model compares routine behaviour with a crisis response under two representations of injury leave. At zero population growth and a control threshold of 0.50, accounting for the time officers spend recovering reduces the estimated benefit of the crisis response by 57 minutes over 180 days.
