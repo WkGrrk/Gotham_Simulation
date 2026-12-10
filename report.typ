@@ -76,6 +76,14 @@
   ]
 ]
 
+#v(1fr)
+#block[
+  #set text(font: "Arial", size: 8.5pt, fill: muted)
+  #set par(justify: false, leading: 0.4em)
+  *AI declaration* #linebreak()
+  We developed the research idea and its Gotham setting, with assistance from OpenAI Codex in coding, checking results, and preparing the report.
+]
+
 #let mist = rgb("#EAF2F5")
 #set text(size: 11pt)
 #set par(leading: 0.64em, spacing: 0.91em, justify: false)
