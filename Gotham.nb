@@ -313,8 +313,8 @@ population and one contact capacity. Annual growth g\:1d67 = 0%, 1% or 3%, injur
 (none, instantaneous or dynamic), permitted behaviour and hiring policy are selected in each \
 run configuration. The plan documents the origin and interpretation of these choices \
 (GOTHAM_PROJECT_PLAN.md, \
-\[OpenCurlyDoubleQuote]\:6570\:503c\:5b9e\:73b0\:4e0e\:590d\:73b0\[CloseCurlyDoubleQuote] and \
-\[OpenCurlyDoubleQuote]\:80cc\:666f\:8d44\:6599\:4e0e\:5f15\:7528\:4f4d\:7f6e\
+\[OpenCurlyDoubleQuote]Numerical implementation and reproduction\[CloseCurlyDoubleQuote] and \
+\[OpenCurlyDoubleQuote]Background sources and where they are used\
 \[CloseCurlyDoubleQuote]). Violanti et al. motivate tracking injury leave \
 (doi:10.5271/sjweh.3342). The source register documents the contextual observations. Gotham \
 input values are study assumptions.", "Text"],
@@ -22223,37 +22223,37 @@ criterion)\"", ",", "\n", "    ", RowBox[{"{", RowBox[{RowBox[{RowBox[{RowBox[{"
                       "]"}], ",", " ", RowBox[{"b", "[", "\"fatal\"", "]"}]}], "}"}]}],
               "]"}]}], ";"}], "\n", RowBox[{RowBox[{"displayedRows", " ", "=", " ",
             RowBox[{"Join", "[", "\n", "  ", RowBox[{RowBox[{"{", RowBox[
-                   {RowBox[{"{", RowBox[{"\"\:7b2c 3 \:5929\"", ",", " ", RowBox[{"Rest", "[",
+                   {RowBox[{"{", RowBox[{"\"Day 3\"", ",", " ", RowBox[{"Rest", "[",
                           RowBox[{"pairedLeave", "[", RowBox[{"[", "1", "]"}], "]"}], "]"}],
                         ",", " ", RowBox[{"{", RowBox[{"3", ",", "3", ",", "3"}], "}"}]}],
-                      "}"}], ",", " ", RowBox[{"{", RowBox[{"\"\:7b2c 30 \:5929\"", ",", " ",
+                      "}"}], ",", " ", RowBox[{"{", RowBox[{"\"Day 30\"", ",", " ",
                         RowBox[{"Rest", "[", RowBox[{"pairedLeave", "[", RowBox[{"[", "3",
                               "]"}], "]"}], "]"}], ",", " ", RowBox[{"{", RowBox[{"3", ",",
                             "3", ",", "3"}], "}"}]}], "}"}], ",", "\n", "   ", RowBox[
                      {"{", RowBox[
-                       {"\"\:534a\:5e74\:7d2f\:8ba1\:7a7a\:7f3a\:ff08\:5c97\:4f4d\:65e5\:ff09\
+                       {"\"Cumulative vacancies over six months (post-days)\
 \"", ",", RowBox[{"Lookup", "[", RowBox[{"staffingRecoveryTable", ",", "\"vacancyDays\""}],
                           "]"}], ",", RowBox[{"{", RowBox[{"2", ",", "2"}], "}"}]}], "}"}],
                     ",", "\n", "   ", RowBox[{"{", RowBox[
-                       {"\"\:7b2c 180 \:5929\:5c97\:4f4d\:7f3a\:53e3\:ff08\:5c97\:ff09\"",
+                       {"\"Vacancy gap on day 180 (posts)\"",
                         ",", RowBox[{"Lookup", "[", RowBox[{"staffingRecoveryTable", ",",
                             "\"endGap\""}], "]"}], ",", RowBox[{"{", RowBox[{"3", ",", "3"}],
                           "}"}]}], "}"}], ",", "\n", "   ", RowBox[{"{", RowBox[
-                       {"\"\:4ece\:54ea\:5929\:8d77\:8fde\:7eed\:8fbe\:6807\:ff1f\"", ",",
+                       {"\"When does the uninterrupted period at or above the criterion begin?\"", ",",
                         RowBox[{"{", RowBox[{"staffingRecoveryDay", ",",
                             "staffingConfirmationDay"}], "}"}], ",", RowBox[{"{", RowBox[
                            {"2", ",", "2"}], "}"}]}], "}"}], ",", "\n", "   ", RowBox[
-                     {"{", RowBox[{"\"\:5373\:65f6\:4f24\:4f11\"", ",", RowBox[
+                     {"{", RowBox[{"\"Instantaneous injury leave\"", ",", RowBox[
                          {"mainReadouts", "[", "\"Instant\"", "]"}], ",", RowBox[{"{",
                           RowBox[{"3", ",", "3", ",", "3", ",", "0", ",", "3"}], "}"}]}],
-                      "}"}], ",", " ", RowBox[{"{", RowBox[{"\"\:52a8\:6001\:4f24\:4f11\"",
+                      "}"}], ",", " ", RowBox[{"{", RowBox[{"\"Dynamic injury leave\"",
                         ",", RowBox[{"mainReadouts", "[", "\"Dynamic\"", "]"}], ",",
                         RowBox[{"{", RowBox[{"3", ",", "3", ",", "3", ",", "0", ",", "3"}],
                           "}"}]}], "}"}]}], "}"}], ",", "\n", "  ", RowBox[{"MapThread", "[",
                   RowBox[{RowBox[{RowBox[{"{", RowBox[{"#1", ",", RowBox[{"Rest", "[", "#2",
                             "]"}], ",", RowBox[{"{", RowBox[{"3", ",", "3", ",", "0"}],
                             "}"}]}], "}"}], " ", "&"}], ",", " ", RowBox[{"{", RowBox[
-                       {RowBox[{"{", RowBox[{"\"0.50\:ff08\:9ed8\:8ba4\:ff09\"", ",",
+                       {RowBox[{"{", RowBox[{"\"0.50 (default)\"", ",",
                             "\"0.52\"", ",", "\"0.55\""}], "}"}], ",", "policyLineTable"}],
                       "}"}]}], "]"}], ",", "\n", "  ", RowBox[{"MapThread", "[",
                   RowBox[{RowBox[{RowBox[{"{", RowBox[{"#1", ",", RowBox[{"Lookup", "[",
@@ -22262,8 +22262,8 @@ criterion)\"", ",", "\n", "    ", RowBox[{"{", RowBox[{RowBox[{RowBox[{RowBox[{"
                                "\"Vacant post-days\""}], "}"}]}], "]"}], ",", RowBox[
                            {"{", RowBox[{"#3", ",", "2", ",", "4", ",", "2"}], "}"}]}], "}"}],
                       " ", "&"}], ",", "\n", "    ", RowBox[{"{", RowBox[{RowBox[{"{",
-                          RowBox[{"\"15 \:5929\"", ",", "\"30 \:5929\"", ",",
-                            "\"60 \:5929\""}], "}"}], ",", "staffTiming", ",", RowBox[
+                          RowBox[{"\"15 days\"", ",", "\"30 days\"", ",",
+                            "\"60 days\""}], "}"}], ",", "staffTiming", ",", RowBox[
                          {"{", RowBox[{"4", ",", "5", ",", "5"}], "}"}]}], "}"}]}], "]"}]}],
               "]"}]}], ";"}], "\n", RowBox[
          {RowBox[{RowBox[{"matchesDisplayedRow", "[", RowBox[{"lines_", ",", "spec_"}], "]"}],
@@ -22282,7 +22282,7 @@ criterion)\"", ",", "\n", "    ", RowBox[{"{", RowBox[{RowBox[{RowBox[{RowBox[{"
                                "]"}], "]"}], "<>", "\" |\""}], "]"}]}], "]"}]}], ";", "\n",
                   "  ", RowBox[{"numbers", " ", "=", " ", RowBox[{"StringCases", "[",
                       RowBox[{RowBox[{"StringReplace", "[", RowBox[{"text", ",", RowBox[
-                             {"{", RowBox[{RowBox[{"\"\:5c11 \"", "->", "\"-\""}], ",",
+                             {"{", RowBox[{RowBox[{"\"fewer by \"", "->", "\"-\""}], ",",
                                RowBox[{"\"\[Minus]\"", "->", "\"-\""}], ",", RowBox[{"\"+\"",
                                "->", "\"\""}]}], "}"}]}], "]"}], ",", "\n", "    ",
                         RowBox[{"RegularExpression", "[", "\"-?[0-9]+(?:\\\\.[0-9]+)?\"",

@@ -1,38 +1,38 @@
 <a id="start"></a>
 
-# Gotham 项目计划 · 一次招募冲击后的街面恢复与岗位缺口
+# Gotham project plan · Street recovery and staffing shortfalls after a recruitment shock
 
-第 0 天，虚构城市 Gotham 的一部分普通居民进入街面活跃群体。在随后的 180 天，巡逻调度、伤休评估与培训到岗按不同速度响应。项目用低控制天数、模型内累计死亡和空缺岗位日分别衡量这三类过程的后果。模型、数值解和检查表均可在 [Gotham.nb](./Gotham.nb) 中运行。运行步骤见 [README](./README.md)。
+On day 0, some ordinary residents of the fictional city of Gotham enter the population active in street crime. Over the next 180 days, patrol deployment, injury assessments and the arrival of trained recruits respond at different rates. The project measures the consequences in days of low street control, cumulative model deaths and vacant post-days. The models, numerical solutions and checks can all be run in [Gotham.nb](./Gotham.nb). The [README](./README.md) gives instructions.
 
 <a id="questions"></a>
 
-## 研究问题与比较设计
+## Research questions and comparisons
 
-**RQ1. How does modelling time on injury leave change the 180-day effect attributed to the crisis rule on low-control days and deaths?** 在同一含伤休起点分别计算即时和动态伤休下的「常规与危机规则之差」，再比较两个差值。用零增长情景解释机制，并检查人口增长、初始冲击、评价线与参数抽样怎样限制结论。
+**RQ1. How does modelling time on injury leave change the 180-day effect attributed to the crisis rule on low-control days and deaths?** Starting from the same state with injury leave, we compare routine and crisis outcomes within each representation of leave (instantaneous and dynamic), then compare the two policy effects. The zero-growth scenario illustrates the mechanism. We examine how population growth, the initial shock, the evaluation threshold and parameter sampling limit the conclusions.
 
-**RQ2. When street recovery is confirmed, how many posts remain vacant, and how do hiring policy and training time affect 180-day vacancy-days?** 以冲击组的确认日作为两组共同的日历时点，读取有、无额外冲击两条轨迹上的岗位缺口。再积分到第 180 天，区分背景空缺和额外冲击增加的岗位日。在同一人事情景比较三种招聘规则；固定岗位目标后，分别检验培训均值、同均值的等待分布，以及同样空缺一个岗位时，期初队列为空与已有一名学员在第二阶段这两种起点的早期毕业和半年缺员。
+**RQ2. When street recovery is confirmed, how many posts remain vacant, and how do hiring policy and training time affect 180-day vacancy-days?** We use the shocked run’s confirmation day as the common date for measuring vacancies in the runs with and without the additional shock. Integrating to day 180 separates background vacancies from the extra vacant post-days attributable to the shock. We compare three hiring rules under the same staffing assumptions. With the staffing target held fixed, we examine how early graduations and the six-month staffing shortfall depend on mean training time, on waiting-time distributions with the same mean, and on two starting conditions with one vacancy: an empty queue or one trainee already in the second stage.
 
-纽约的人员统计分别记录获批编制、实际在队人数与因工受伤缺勤工时。模型据此区分岗位、在队人数和当日可部署人数。招募、危机切换、伤休和培训参数均为实验设定。[编制与在队人数][nycstaff] · [缺勤计量说明][nycabsence]
+New York City’s workforce statistics record authorised posts, serving personnel and working hours lost to occupational injury separately. The model uses these distinctions to track posts, serving officers and officers available for deployment on a given day. Recruitment, crisis switching, injury leave and training parameters are set for the experiments. [Authorised posts and serving personnel][nycstaff] · [How absence is measured][nycabsence]
 
 <a id="audit-map"></a>
 
-## 计划与 notebook 证据索引
+## Where to find the evidence in the notebook
 
-在 notebook 中求值 `reportEvidence` 可查看下列八组结果。NB § 指 notebook 章节。各项配对均先对齐初态、运行规则和单位，再从所列对象读取未舍入结果。
+Evaluate `reportEvidence` in the notebook to inspect the eight groups of results below. NB § denotes a notebook section. For each paired comparison, first align the initial conditions, operating rules and units, then read the unrounded results from the listed objects.
 
-| 索引键 | 要检验的判断 | Notebook 章节与对象 |
+| Index key | What the comparison tests | Notebook sections and objects |
 |---|---|---|
-| `scope` | 一次额外转移与持续流分开，平衡前后均按同一单位记账。 | NB §1–2，`figure1`、`ledger`、`residentRates`、`applyShock` 及两种冲击前平衡 `minimalStart`、`injuryStart`。 |
-| `baseline` | 平衡附近的小扰动衰减，冲击和巡逻峰值有时间差。 | NB §2–3 的 `figure2`、`baselineSummary`、`dispatchCertificate`，以及 §5 的 `phaseRecovery`。 |
-| `leave` | 固定负荷下稳态一致；动态伤休积累和消退会改变前后两期的相对出勤。 | NB §3 的 `leaveScale`，§5 的 `pairedLeave`，分别给出固定负荷响应时标和共同冲击后的配对快照。 |
-| `workforce` | RQ2。在同一天和同一观察窗内分别归因，检验岗位目标、培训历时与初始队列。 | NB §4 的 `figure3Recovery`、`staffingRecoveryTable`、`staffingPolicyTable`、`staffTiming` 和 `trainingSelector`。同均值等待见 `trainingShapeTable`、`trainingShapePairedDeltas`、`trainingShapeChecks`。确认日和队列起点见 `matchedDayVacancy`、`pipelineTable`、`pipelineEffects`。 |
-| `policy` | RQ1。每种伤休表示中常规与组合规则配对；固定轨迹，再检验事后达标定义的影响。 | NB §4 的 `mainTable`、`figure4Policy`、`policyLineTable`、`policyGrowthTable` 和 `policyEffectScale`。 |
-| `sensitivity` | 初始冲击、参数与观察窗口的变化限制了结论的适用范围。 | NB §5 的 `shockCases`、`sensitivityTable`、`sampleA`、`sampleB`、`windowTable`。 |
-| `numerics` | 用解析解、步长与精度加密、守恒、失败处理检验结果能报告到什么精度。 | NB §3、§5–6，`rkChecks`、`precisionTable`、`zeroInjuryError`、`runRegister`、`reviewChecks`；人事比较见 `staffingAccuracy`、`staffingAccuracyEffects`、`pipelineChecks`。 |
-| `sources` | 解释各来源支持的机制、计量或算法，以及仍由研究者设定的参数。 | NB §1 的表 1 及来源说明，§3 的稳定性判据与事件说明，§5 的集合与 RKF 依据，§6 的 `sourceRegister`。详见[原始出处](#sources)。 |
+| `scope` | The one-off additional transfer is distinct from the continuous flows. Population accounting uses the same units before and after equilibrium. | NB §1–2: `figure1`, `ledger`, `residentRates`, `applyShock` and the two pre-shock equilibria `minimalStart` and `injuryStart`. |
+| `baseline` | Small perturbations near equilibrium decay. The patrol peak lags behind the shock. | NB §2–3: `figure2`, `baselineSummary` and `dispatchCertificate`. See also `phaseRecovery` in §5. |
+| `leave` | The two representations give the same steady state at fixed workload. As dynamic injury leave builds up and subsides, the difference in patrol strength between the two models changes between the early and later periods. | `leaveScale` in NB §3 gives the response timescale at fixed workload, and `pairedLeave` in §5 gives matched snapshots after the common shock. |
+| `workforce` | RQ2. Attribute vacancies on a common day and over a common observation window, and test the effects of the staffing target, training duration and initial queue. | NB §4: `figure3Recovery`, `staffingRecoveryTable`, `staffingPolicyTable`, `staffTiming` and `trainingSelector`. For waiting times with equal means, see `trainingShapeTable`, `trainingShapePairedDeltas` and `trainingShapeChecks`. For the confirmation day and initial queue, see `matchedDayVacancy`, `pipelineTable` and `pipelineEffects`. |
+| `policy` | RQ1. Pair the routine and combined rules within each injury-leave representation, then hold the trajectories fixed to test the effect of changing the evaluation criterion after the run. | NB §4: `mainTable`, `figure4Policy`, `policyLineTable`, `policyGrowthTable` and `policyEffectScale`. |
+| `sensitivity` | Changes in the initial shock, parameters and observation window limit the range over which the conclusions apply. | NB §5: `shockCases`, `sensitivityTable`, `sampleA`, `sampleB` and `windowTable`. |
+| `numerics` | Use analytical solutions, step-size and precision refinement, conservation checks and failure handling to determine the precision at which results can be reported. | NB §3 and §5–6: `rkChecks`, `precisionTable`, `zeroInjuryError`, `runRegister` and `reviewChecks`. For the staffing comparisons, see `staffingAccuracy`, `staffingAccuracyEffects` and `pipelineChecks`. |
+| `sources` | Identify the mechanisms, measurements and algorithms supported by each source, and the parameters set by the researchers. | Table 1 and source notes in NB §1, stability criteria and event notes in §3, the basis for the ensemble and RKF calculations in §5, and `sourceRegister` in §6. See the [original sources](#sources). |
 
 <details>
-<summary>展开 notebook 自动核对的关键数值（按表内单位和显示精度）</summary>
+<summary>Show the key numerical results checked automatically by the notebook, in the units and to the precision shown in the table</summary>
 
 <!-- GOTHAM-RESULTS-BEGIN -->
 | Measure and unit | Recomputed value |
@@ -65,81 +65,81 @@
 
 <a id="story"></a>
 
-## 四项实验
+## Four experiments
 
-模拟以天为单位，观察全市 180 天。$S,C,I$ 是普通居民、街面活跃犯罪者和在押人数；$P,W$ 分别是健康及伤休警员，$n=P+W$ 是实际在队人数。健康警员的执勤比例为 $u$，实际街面巡逻人数为 $P_{\rm street}=uP$。$M$ 为获批岗位，$T$ 为在训人员，$V$ 为因伤退役后留在城内的居民，$D$ 累计致命后果。模型中的小数人数是连续群体量。参照后文的[方程与参数](#parameters)可从任一情景重建这些量。
+The simulations use days as the unit of time and follow the whole city for 180 days. $S,C,I$ are the numbers of ordinary residents, active offenders on the street and people in custody. $P,W$ are the numbers of healthy officers and officers on injury leave respectively, and $n=P+W$ is the serving headcount. The fraction of healthy officers on duty is $u$, giving an actual street patrol of $P_{\rm street}=uP$ officers. $M$ is the number of authorised posts, $T$ the number of trainees and $V$ the number of residents who remain in the city after retiring because of injury. $D$ counts cumulative deaths. Fractional headcounts represent continuous population quantities. The [equations and parameters](#parameters) below can be used to reconstruct these quantities for any scenario.
 
-### 1. 最小模型能解释多长的调度滞后？
+### 1. How long a dispatch lag can the minimal model explain?
 
-先关闭增长、伤休及危机切换。普通居民平日持续接受招募，活跃者可以主动退出或进入羁押，获释者分别返回普通居民池与活跃群体。第 0 天额外将**冲击前普通居民 $S^*$ 的 1%** 转入活跃群体。调度逐渐追赶变化的目标执勤比例。比较冲击后活跃人数和实际巡逻人数的峰值时刻，可估计这次调度滞后。
+First switch off growth, injury leave and crisis switching. Routine recruitment from the ordinary resident population continues. Active offenders can leave voluntarily or enter custody, and those released return to either the ordinary resident population or the active group. On day 0, an additional recruitment shock transfers **1% of the pre-shock ordinary resident population $S^*$** into the active group. Dispatch adjusts gradually to the changing target duty fraction. The interval between the post-shock peaks in active offenders and actual patrol strength estimates the dispatch lag.
 
-默认平衡为 $C^*=62.76$、$I^*=109.23$、$u^*=0.52352$。消去守恒坐标后，三个局部特征值约为 −0.32474、−0.08513、−0.02035 天⁻¹。最慢模态衰减到初始小扰动的 $1/e$ 约需 **49 天**。在基线轨迹上，犯罪在第 0 天达到峰值；到第 **6.98 天**，实际执勤比例追上当时的目标，街面巡逻达到 **60.10 人**。`figure2` 从同一次运行画 $C$–$u$ 轨迹，标时间方向；羁押是第三坐标，投影相交不构成周期轨道证据。
+The default equilibrium is $C^*=62.76$, $I^*=109.23$ and $u^*=0.52352$. After the conserved coordinate is eliminated, the three local eigenvalues are approximately −0.32474, −0.08513 and −0.02035 day⁻¹. The slowest mode takes about **49 days** to decay to $1/e$ of its initial small perturbation. On the baseline trajectory, active crime peaks on day 0. On **day 6.98**, the actual duty fraction catches up with its target at that time and street patrol peaks at **60.10 officers**. `figure2` plots the $C$–$u$ trajectory from the same run and marks the direction of time. Custody is the third coordinate, so a crossing in this projection does not establish a periodic orbit.
 
-在上述零增长、全员健康、始终常规的基线中，默认速率恰好满足 $e=r/\tau_I$。令 $X=C+I$，则逮捕在加总时抵消，$\dot X=j_JN_0-(j_J+e)X$。故 49.14 天也是冲击后 $X$ 偏差精确衰减的时间常数。`baselineAggregate` 对照解析轨迹与逐日数值解。这一时间常数取决于默认速率的等式。
+In this zero-growth baseline, all officers are healthy, the response remains routine and the default rates satisfy $e=r/\tau_I$. Set $X=C+I$. Arrests cancel in the sum, giving $\dot X=j_JN_0-(j_J+e)X$. Thus 49.14 days is also the exact time constant for the post-shock deviation in $X$ to decay. `baselineAggregate` compares the analytical trajectory with the daily numerical solution. This time constant depends on the equality between the default rates.
 
-### 2. 固定负荷下稳态相同，为什么冲击后伤休预测会反转？
+### 2. If the steady states agree at a fixed workload, why do the injury-leave predictions reverse order after the shock?
 
-零增长、常规响应、编制 100 人、伤员最终全部归队。动态组积累新伤并按评估流出，中间随负荷变化；即时组在每一刻直接采用该执勤比例对应的稳态伤员数。两组在每个**固定**执勤比例下有相同稳态，从同一含伤休平衡（期初伤员 2.923 人）施加同一个 1% 冲击。
+Use zero growth, a routine response and an establishment of 100 posts, with all injured officers eventually returning to duty. The dynamic model accumulates new injuries and releases officers from leave at assessment, so the number on leave evolves as the workload changes. The instantaneous model uses the steady-state number on leave for the prevailing duty fraction at each instant. The two models have the same steady state at every **fixed** duty fraction. Both receive the same 1% shock from the same equilibrium with injury leave (initially 2.923 officers on leave).
 
-| 已保存的快照 | 即时伤休（人） | 动态伤休（人） | 动态组相对即时组的街面巡逻 |
+| Saved snapshot | Instantaneous injury leave (people) | Dynamic injury leave (people) | Street patrol in the dynamic model relative to the instantaneous model |
 |---|---:|---:|---|
-| 第 3 天 | 3.440 | 2.986 | 多 0.265 人。负荷已经上升，新伤仍在积累。 |
-| 第 30 天 | 3.187 | 3.284 | 少 0.060 人。负荷已经回落，此前的部分伤员仍未归队。 |
+| Day 3 | 3.440 | 2.986 | 0.265 more officers. Workload has risen and new injuries are still accumulating. |
+| Day 30 | 3.187 | 3.284 | −0.060 officers. Workload has fallen and some officers injured earlier have yet to return. |
 
-令 $k(u)=u(h_0+h_1u)$，取 $w=W/n,\ s=t/\tau$，固定 $n$ 时有 $dw/ds=\tau k(u)(1-w)-w$。在固定基线负荷下，伤休扰动的响应时标 $(k+1/\tau)^{-1}$ 约为 **13.59 天**，是调度时标 3 天的 4.53 倍。Notebook 已保存该数值及标量解析解与数值积分的核对。经验研究支持把持续伤休单列为一个状态。模型采用的 14 天平均评估时间是团队设定。[警员伤假研究][leave]
+Let $k(u)=u(h_0+h_1u)$ and take $w=W/n,\ s=t/\tau$. For fixed $n$, $dw/ds=\tau k(u)(1-w)-w$. At the fixed baseline workload, the response timescale of a perturbation in injury leave, $(k+1/\tau)^{-1}$, is about **13.59 days**, 4.53 times the 3-day dispatch timescale. The notebook records this value and compares the analytical solution of the scalar equation with numerical integration. Empirical work supports treating ongoing injury leave as a separate state. The team chose the mean assessment time of 14 days for the model. [Study of police injury leave][leave]
 
-### 3. 街面连续达标两周时，还空几岗？
+### 3. How many posts are still vacant after two consecutive weeks at or above the street-control threshold?
 
-街面控制指数 $Q=P_{\rm street}/(P_{\rm street}+\kappa C)$，其中 $\kappa=0.50$ 警员／活跃者。默认评价线 $q=0.50$ 表示街面巡逻达到模型中按活跃人数折算的需求。经历失守后，第一个完整的 14 天达标区间的**起点**为 $t_R$，局长到 $t_R+14$ 才能确认。记岗位缺口为 $[M-n]_+$，半年累计空缺为 $A_V=\int_0^{180}[M(t)-n(t)]_+dt$。一个岗位空十天和十个岗位各空一天，都贡献十个岗位日。伤员占用在队岗位，学员预留岗位但毕业后才到岗。
+The street-control index is $Q=P_{\rm street}/(P_{\rm street}+\kappa C)$, where $\kappa=0.50$ officers per active offender. The default threshold $q=0.50$ means that street patrol meets the modelled demand implied by the number of active offenders. After control falls below the threshold, $t_R$ is the **start** of the first full 14-day interval at or above it. The commissioner can confirm recovery only at $t_R+14$. The staffing shortfall is $[M-n]_+$ and cumulative vacancies over six months are $A_V=\int_0^{180}[M(t)-n(t)]_+dt$. One post vacant for ten days and ten posts each vacant for one day both contribute ten post-days. Officers on injury leave occupy serving posts. Trainees reserve posts and join the serving workforce upon graduation.
 
-配对实验固定 **3% 年增长、动态伤休、允许危机切换、评估后 10% 退役、按人口扩编、平均培训 30 天**。从同一满编、已有伤员、在训人数为零的快照开始，只改变第 0 天的额外招募（1% 或 0%）。两组均保留平日招募，各按相同的规则触发及退出危机。
+The paired experiment fixes **3% annual growth, dynamic injury leave, crisis switching enabled, 10% retirement at assessment, population-linked expansion of the establishment and a mean training time of 30 days**. Both runs start from the same fully staffed snapshot with some officers already injured and nobody in training. Only the additional recruitment on day 0 varies (1% or 0%). Routine recruitment continues in both runs, with the same rules for entering and leaving crisis mode.
 
-| Wolfram 原函数已复算 | 1% 额外冲击 | 零额外冲击 |
+| Recalculated with the original Wolfram functions | 1% additional shock | No additional shock |
 |---|---:|---:|
-| 半年累计空缺（岗位日） | 163.62 | 159.66 |
-| 第 180 天岗位缺口（岗） | 1.080 | 1.076 |
-| 从哪天起连续达标？ | 第 8.34 天开始，第 22.34 天确认 | 全窗达标，恢复日不适用 |
+| Cumulative vacancies over six months (post-days) | 163.62 | 159.66 |
+| Vacancy gap on day 180 (posts) | 1.080 | 1.076 |
+| When does the uninterrupted period at or above the criterion begin? | Starts on day 8.34, confirmed on day 22.34 | At or above the threshold throughout, so a recovery date does not apply |
 
-`figure3Recovery` 的上格画含冲击组的 $Q(t)$ 及 0.50 评价线，下格在同一时间轴叠加两组缺口。含冲击组达标起点仍空 **0.24 岗**，确认日已空 **0.57 岗**。半年岗位日的配对差为 **3.96**。取消额外冲击后，既有伤员仍可能退役，编制仍在增长，岗位仍需等待学员到岗，这解释了零冲击组的背景缺员。用同一 notebook 中含冲击组的轨迹交叉核对，低控制 **8.3437 天**，累计毕业 **4.2566 人**、退役 **3.8677 人**，期末在队约 **100.389 人**，获批约 **101.468 岗**。在 NB §4 的培训选择器中切换 15、30、60 天，可比较各配置的编制、在队与街面巡逻人数。同节人员构成图列出在训规模，培训表给出累计毕业与岗位日。[事件定位方法][events]
+The upper panel of `figure3Recovery` plots $Q(t)$ for the shocked run and the 0.50 threshold. The lower panel overlays vacancies in both runs on the same time axis. The shocked run still has **0.24 vacant posts** at the start of the qualifying interval and **0.57 vacant posts** at confirmation. The paired difference over six months is **3.96** vacant post-days. Without the additional shock, previously injured officers may still retire, the establishment continues to grow and posts must still wait for trainees to qualify. These processes explain the background vacancies in the control run. A cross-check against the shocked trajectory in the same notebook gives **8.3437 days** of low control, **4.2566 graduates** and **3.8677 retirements** in total, with approximately **100.389 serving officers** and **101.468 authorised posts** at the end. Switching between 15, 30 and 60 days in the NB §4 training selector compares the establishment, serving headcount and street patrol strength under each configuration. The workforce composition plot in the same section shows the number in training, and the training table gives cumulative graduations and vacant post-days. [Event location methods][events]
 
-**确认日缺口中有多少是冲击增加的？** `matchedDayVacancy` 从两条轨迹直接读取同一时刻。含冲击组在第 22.3437 天空 0.57108 岗，零额外冲击组同日空 0.53609 岗，相差 **0.03499 岗**。对照组本身从未失守，仍可在这个共同日历时点比较。`figure3Recovery` 下格的主图给出当日空岗，内嵌图给出从第 0 天到各时点两组累计空缺的差。到确认日已增加约 0.304 岗位日，到第 180 天共增加 3.957 岗位日，其中约 92.3% 发生在确认日之后。确认日之后占观测窗的 87.6%。按两段各自的时长折算，平均额外缺员分别为 0.0136 和 0.0232 岗。
+**How much of the confirmation-day shortfall does the shock add?** `matchedDayVacancy` reads both trajectories at the same time. On day 22.3437, the shocked run has 0.57108 vacant posts and the run without the additional shock has 0.53609, a difference of **0.03499 posts**. The control run never fell below the threshold, but the two runs can still be compared on this common date. The main plot in the lower panel of `figure3Recovery` gives vacancies on the day. Its inset shows the difference in cumulative vacancies between the runs from day 0 to each time point. The shock has added approximately 0.304 vacant post-days by confirmation and 3.957 by day 180. Around 92.3% of the extra burden accrues after confirmation. The post-confirmation period accounts for 87.6% of the observation window. Dividing by the duration of each period gives mean excess vacancies of 0.0136 posts before confirmation and 0.0232 afterwards.
 
-### 4. 危机规则与培训各改变了哪项结果？
+### 4. Which outcomes change under the crisis rule and under different training times?
 
-**危机规则。** 主实验为 3 档人口年增长率（0%、1%、3%）× 2 种伤休 × 2 种行为规则（始终常规、允许危机），共 12 组。固定 1% 冲击、无永久退役、冻结招聘。每档增长的四条轨迹共享含伤休的冲击前平衡。危机规则同时改变后续招募和接触的结局；实验估计两者的组合效果。令 $L(q)$ 为 $Q(t)<q$ 的累计天数，每种伤休的政策收益为 $B(q)=L_{\rm routine}(q)-L_{\rm crisis}(q)$，正值表示少经历了多少天低控制。累计致命后果另以人计。
+**Crisis rule.** The main experiment crosses 3 annual population growth rates (0%, 1%, 3%) × 2 injury-leave representations × 2 behavioural rules (routine throughout or crisis switching enabled), giving 12 runs. All use a fixed 1% shock, no permanent retirement and frozen hiring. At each growth rate, the four trajectories share a pre-shock equilibrium with injury leave. The crisis rule changes both subsequent recruitment and the outcomes of encounters. The experiment estimates their combined effect. Let $L(q)$ be the cumulative number of days for which $Q(t)<q$. For each injury-leave representation the policy benefit is $B(q)=L_{\rm routine}(q)-L_{\rm crisis}(q)$, with a positive value giving the number of low-control days saved. Cumulative deaths are counted separately in people.
 
-| 已保存的零增长结果，$q=0.50$ | 常规 $L$（天） | 允许危机 $L$（天） | 规则收益 $B$（天） | 累计致命后果：常规 → 允许危机（人） |
+| Saved zero-growth outcomes, $q=0.50$ | Routine $L$ (days) | Crisis-enabled $L$ (days) | Policy benefit $B$ (days) | Cumulative deaths, routine → crisis-enabled (people) |
 |---|---:|---:|---:|---|
-| 即时伤休 | 10.392 | 8.425 | 1.967 | 0 → 2.746 |
-| 动态伤休 | 10.211 | 8.284 | 1.927 | 0 → 2.754 |
+| Instantaneous injury leave | 10.392 | 8.425 | 1.967 | 0 → 2.746 |
+| Dynamic injury leave | 10.211 | 8.284 | 1.927 | 0 → 2.754 |
 
-对 RQ1，两种表示在默认线下都给出约两天的时间收益。保留伤休历史，收益估计从 1.96650 天变为 1.92682 天，少约 57 分钟。以即时模型收益为分母，修正为 **2.02%**。两模型对规则所增加的死亡数的估计相差约 0.0085 人（动态减即时）。这些量是情景中连续人群模型的输出。零增长动态组第 8.284 天开始达标，第 22.284 天确认，到第 27.691 天才退出危机。RQ2 的人事比较同时允许人口增长和医疗退役，对应另一组轨迹。[混合动力系统][hybrid] · [虚构角色的情境依据][dccode]
+For RQ1, both representations give a time benefit of about two days at the default threshold. Retaining injury history changes the estimated benefit from 1.96650 days to 1.92682 days, a reduction of about 57 minutes. Relative to the benefit in the instantaneous model, the correction is **2.02%**. The estimates of the additional deaths attributed to the rule differ by about 0.0085 people (dynamic minus instantaneous). These are scenario outputs from a continuous population model. In the zero-growth dynamic run, control first meets the threshold on day 8.284, recovery is confirmed on day 22.284, and the city exits crisis mode on day 27.691. The RQ2 staffing comparison allows both population growth and medical retirement and uses a different set of trajectories. [Hybrid dynamical systems][hybrid] · [Context for the fictional character][dccode]
 
-保持这四条轨迹和 0.45／0.60 行为切换线固定，只改变事后评价线。两种模型都估出政策能减少低控制天数，但即时模型对收益的估计偏差随达标定义而变。时间差由未舍入量计算；累计死亡直接取自原轨迹。
+Keep these four trajectories and the 0.45/0.60 behavioural switching thresholds fixed, varying only the threshold used for subsequent evaluation. Both models estimate a reduction in low-control days under the policy, but the discrepancy in the instantaneous estimate of the benefit depends on the threshold used to define low control. Time differences are calculated from unrounded values, and cumulative deaths are read directly from the original trajectories.
 
-| Wolfram 原函数已复算的评价线 $q$ | 即时收益（天） | 动态收益（天） | 即时收益减动态收益（分钟） |
+| Evaluation threshold $q$ recalculated with the original Wolfram functions | Instantaneous benefit (days) | Dynamic benefit (days) | Instantaneous minus dynamic benefit (minutes) |
 |---|---:|---:|---:|
-| 0.50（默认） | 1.967 | 1.927 | +57 |
+| 0.50 (default) | 1.967 | 1.927 | +57 |
 | 0.52 | 3.168 | 3.146 | +33 |
 | 0.55 | 6.481 | 6.520 | −56 |
 
-相对修正的定义为 $100(B_{\mathrm{instant}}-B_{\mathrm{dynamic}})/B_{\mathrm{instant}}$，零分母时无定义。`policyEffectScale` 在三条评价线得到 +2.02%、+0.72%、−0.60%。较高的评价线改变了每条轨迹中被计入的时段，四条模拟轨迹及其模式切换史保持相同。这个比值衡量两种表示之间的差异；实测预测误差仍需要独立观测。
+The relative correction is defined as $100(B_{\mathrm{instant}}-B_{\mathrm{dynamic}})/B_{\mathrm{instant}}$ and is undefined if the denominator is zero. `policyEffectScale` gives +2.02%, +0.72% and −0.60% at the three evaluation thresholds. A higher threshold changes which intervals of each trajectory count towards the outcome. The four simulated trajectories and their switching histories are the same throughout. The ratio measures the difference between representations. Estimating prediction error against observations would require independent data.
 
-**招聘与培训。** 在人事配对实验的增长和退役设定下，冻结招聘、按原编补缺、随人口扩编三组半年累计空缺为 **350.57、118.43、163.62 岗位日**。原编与扩编组分别有 3.08 和 4.26 人毕业，政策表同列 $M(180)$、$n(180)$ 与空缺岗位日。提高岗位目标允许更多人入训，毕业人数较多和空缺岗位日较高可以同时出现。原编组期末目标为 100.00 岗、在队 99.23 人，扩编组分别为 101.47 岗、100.39 人。两组各按自己的获批编制计算空缺；累计岗位日差不能解释成扩编减少了同样数量的人手。下表在 1% 冲击和同一扩编目标内仅改变培训均值。
+**Hiring and training.** Under the growth and retirement assumptions of the paired staffing experiment, six-month cumulative vacancies under frozen hiring, filling the original establishment, and population-linked expansion are **350.57, 118.43 and 163.62 vacant post-days**, respectively. The original-establishment and expansion runs have 3.08 and 4.26 graduates respectively. The policy table reports $M(180)$ and $n(180)$ alongside vacant post-days. Raising the staffing target allows more trainees to enter, so a higher number of graduates can coexist with more vacant post-days. The original-establishment run ends with a target of 100.00 posts and 99.23 serving officers. The corresponding figures under expansion are 101.47 posts and 100.39 officers. Vacancies in each run are measured against its own authorised establishment. The difference in cumulative post-days therefore cannot be interpreted as an equivalent loss of personnel due to expansion. The table below varies only the mean training time, keeping the 1% shock and expansion target fixed.
 
-`commonStaffingTargets` 对这三条既有人员轨迹使用同一随人口增长的岗位目标。冻结、补原编、随人口扩编的半年空缺据此分别为 482.40、250.26、163.62 岗位日。重算改变的是评价目标，每种政策已实现的入训、毕业和在队人数沿用原轨迹。下面的培训比较固定这一扩编政策及其目标。
+`commonStaffingTargets` applies the same population-linked staffing target to these three existing workforce trajectories. Against this target, the six-month shortfalls under frozen hiring, filling the original establishment, and population-linked expansion are 482.40, 250.26 and 163.62 vacant post-days respectively. Only the evaluation target changes in this calculation. Actual admissions, graduations and serving headcounts follow each policy’s original trajectory. The training comparison below holds this expansion policy and its target fixed.
 
-| 已保存的平均培训时间 | 第 8 天累计毕业（人） | 第 180 天累计毕业（人） | 低控制总天数，$q=0.50$ | 半年累计空缺（岗位日） |
+| Saved mean training time | Cumulative graduates by day 8 (people) | Cumulative graduates by day 180 (people) | Total low-control days, $q=0.50$ | Cumulative vacancies over six months (post-days) |
 |---|---:|---:|---:|---:|
-| 15 天 | 0.0160 | 4.70 | 8.3410 | 106.50 |
-| 30 天 | 0.00854 | 4.26 | 8.3437 | 163.62 |
-| 60 天 | 0.00442 | 3.46 | 8.3452 | 243.62 |
+| 15 days | 0.0160 | 4.70 | 8.3410 | 106.50 |
+| 30 days | 0.00854 | 4.26 | 8.3437 | 163.62 |
+| 60 days | 0.00442 | 3.46 | 8.3452 | 243.62 |
 
-培训从 15 天延至 60 天，半年的空缺增加 **137.12 岗位日**，低控制期只延长约 **6 分钟**。在这个初始满编且无人正在受训的情景中，到了第 8 天，两组都只有很少的毕业量。本比较固定申请规则、招生容量和初态。要应用到已有学员即将毕业的警局，需要对应的培训队列初态。模型没有给出货币成本或培训质量之间的换算。
+Extending training from 15 to 60 days adds **137.12 vacant post-days** over six months and extends low control by only about **6 minutes**. With full initial staffing and nobody initially in training, both runs have very few graduates by day 8. The comparison fixes the application rule, admission capacity and initial state. Applying it to a department where trainees are about to graduate would require the corresponding initial training queue. The model provides no conversion between monetary costs and training quality.
 
 <a id="training-law"></a>
 
-**同样平均 30 天，培训等待的分布会改变哪一个答案？** 单阶段模型中，每名学员具有相同的常数毕业率，等待时间标准差为 30 天。改用两个顺序阶段，每阶段平均 15 天，总等待服从 Erlang-2 分布，标准差约 21.21 天。较早毕业的概率变小，两种分布都允许在很短的正时间内完成。每种分布分别重跑有、无额外冲击两组，起点均满编且培训队列为空。两模型用相同招生规则，每条轨迹按自身的在队、学员和获批岗位重算实际招生量。[等率分舱的推导][chain]
+**With the same mean of 30 days, which outcome changes when the distribution of training times changes?** In the single-stage model each trainee has the same constant graduation rate, giving a standard deviation of 30 days for the waiting time. With two successive stages of mean duration 15 days each, the total waiting time follows an Erlang-2 distribution with a standard deviation of about 21.21 days. Early graduation becomes less likely, although both distributions allow completion in an arbitrarily short positive time. Each distribution is run with and without the additional shock, starting at full staffing with an empty training queue. Both models use the same admissions rule. Each trajectory recalculates actual admissions from its own serving headcount, trainees and authorised posts. [Derivation for equal-rate compartments][chain]
 
 <!-- GOTHAM-TRAINING-BEGIN -->
 | Extra transfer | Training law (mean 30 days) | Day 8 graduates (people) | Day 180 graduates (people) | 180-day vacant post-days |
@@ -152,15 +152,15 @@
 Shock minus control (post-days), exponential / Erlang-2: 3.9569 / 4.0057. Difference of these contrasts (Erlang-2 minus exponential): 0.0488 post-days.
 <!-- GOTHAM-TRAINING-END -->
 
-在有冲击组，换成两阶段使半年空缺增加 **6.46 岗位日**；无额外冲击组也增加 **6.41 岗位日**。归因于额外冲击的增量只从 **3.9569** 变为 **4.0057** 岗位日，分布对该增量的影响约 **0.0488 岗位日**。期末毕业人数接近，毕业时间和由此产生的招生反馈仍会留下不同的累计空缺。现有数据不足以决定实际培训队列服从哪一分布。
+In the shocked run, switching to two stages adds **6.46 vacant post-days** over six months. The run without the additional shock also gains **6.41 vacant post-days**. The increment attributable to the additional shock changes only from **3.9569** to **4.0057** vacant post-days, so the distribution changes that increment by about **0.0488 vacant post-days**. Although the numbers graduating by the end are similar, differences in the timing of graduations and the resulting feedback on admissions still produce different cumulative vacancies. The available data are insufficient to establish which distribution describes an actual training queue.
 
 <a id="initial-pipeline"></a>
 
-**冲击发生前已有学员时，早期结论会怎样变？** 上述 6.16 分钟来自期初满编、无人受训的单阶段模型。另设 100 个获批岗位、99 人在队，保留原有伤员数，两组共同使用双阶段培训。在第 0 天开始时，一名居民已处于第二阶段或仍留在普通居民池。第一种情况下，学员预留了唯一空岗；第二种情况下该岗位可以立即招人。这两项变化共同体现期初队列的作用。两组使用相同的实际在队人数、伤休、在押人数、执勤比例、获批岗位和城市总人口。该起点是合成人事快照。第 0 天额外转移采用同一绝对人数（原满编含伤休平衡下普通居民的 1%，98.28010 人），避免居民池的一人差异改变冲击剂量。
+**How does the early result change if a trainee is already in the system before the shock?** The 6.16 minutes above come from the single-stage model with full initial staffing and nobody in training. For a separate comparison, set 100 authorised posts and 99 serving officers, retain the original number on injury leave and use two-stage training in both runs. At the start of day 0, one resident is either already in the second stage or still in the ordinary resident population. In the first case, the trainee reserves the sole vacancy. In the second, the post is immediately available for recruitment. Both changes contribute to the effect of the initial queue. The two runs share the same actual serving headcount, injury leave, custody population, duty fraction, authorised posts and total city population. This starting point is a synthetic staffing snapshot. Both runs use the same absolute day-0 transfer (1% of ordinary residents at the original full-establishment equilibrium with injury leave, or 98.28010 people), so the difference of one resident between the pools does not alter the size of the shock.
 
-每种队列起点分别取总培训均值 15、60 天，并配有、无额外冲击，各运行 180 天，得到八条轨迹。`pipelineTable` 给出原值，`pipelineEffects` 对每一初态作配对。在含冲击组，培训从 15 天延至 60 天，空队列下低控制期多 **57.07 分钟**，一名学员已在第二阶段时多 **226.84 分钟**。两初态分别增加 **200.11、178.66 岗位日**。将已进入第二阶段的学员计入当初库存后，其剩余平均等待为总均值的一半；第 8 天累计毕业在两档均值下从 0.66258 变为 0.23464 人。由此，改变同一等待参数对早期街面指标和半年空岗负担可有不同影响。此设计中两档时长作用于已有学员的剩余阶段和新入训者的全程；比较“只改变新入训者课程”需要追踪两个入学批次。这两种起点同时改变在训人数、培训阶段构成及岗位预留。要单独识别阶段的影响，需要让两组具有相同的期初学员人数。
+For each initial queue, set the mean total training time to 15 or 60 days and run each setting with and without the additional shock for 180 days, giving eight trajectories. `pipelineTable` gives the underlying values, and `pipelineEffects` pairs the results for each initial state. In the shocked runs, extending training from 15 to 60 days adds **57.07 minutes** of low control with an empty queue and **226.84 minutes** with one trainee already in the second stage. The two initial states gain **200.11 and 178.66 vacant post-days** respectively. For a trainee already in the second stage at the start, the remaining mean wait is half the total mean. Cumulative graduations by day 8 fall from 0.66258 to 0.23464 people across the two mean training times. Changing the same waiting-time parameter can therefore affect the early street-control measure and the six-month vacancy burden differently. In this design, the two durations apply both to the remaining stage of the existing trainee and to the entire course for new entrants. Changing the course for new entrants alone would require tracking two entry cohorts. The two starting states differ in the number of trainees, the stages they occupy and the reservation of posts. Isolating the effect of stage would require the same initial number of trainees in both runs.
 
-这个机制还可用一个无需全系统求解的量检查。对期初处于第二阶段的一名学员，第 $t$ 天前完成的比例为 $1-e^{-2t/\tau_{\rm train}}$。在第 8 天，两档均值给出 0.65585、0.23407，已解释了含初始学员组早期累计毕业量的大部分。其余部分来自后来入训的人。这里的小数以连续人当量计，个体的毕业日期仍是未观测量。
+The mechanism can also be checked without solving the full system. For one trainee initially in the second stage, the fraction completing training by day $t$ is $1-e^{-2t/\tau_{\rm train}}$. By day 8, the two means give 0.65585 and 0.23407, accounting for most of the early cumulative graduations in the runs with an initial trainee. The remainder comes from later entrants. The fractions are continuous person-equivalents. An individual graduation date remains unobserved.
 
 <!-- GOTHAM-SECOND-BEGIN -->
 | Model contrast | Unit | Estimate |
@@ -171,35 +171,35 @@ Shock minus control (post-days), exponential / Erlang-2: 3.9569 / 4.0057. Differ
 | 60 minus 15 days, late trainees at start = 1 | low-control minutes / vacant post-days | 226.844 / 178.664 |
 <!-- GOTHAM-SECOND-END -->
 
-**适用范围。** 默认参数下，0.5% 冲击未触发危机，1% 冲击给出上述收益修正，2% 时修正方向反转。在 1% 冲击下，将常规招募率和伤休均值独立均匀抽取于基准的 80%–120%，每个样本重求共享平衡。两个种子各 64 组（首批的前 32 组为嵌套子集），时间修正中位数为 0.03556、0.03605 天；死亡修正按「动态模型的新增死亡减去即时模型的新增死亡」计算，两批的第 10–90 百分位区间均跨 0。分位数描述设计的情景范围。这组参数抽样固定 1% 冲击，因此两批分位数仅适用于该冲击。[敏感性分析的方法边界][sensitivity]
+**Scope.** At the default parameter values, a 0.5% shock does not trigger crisis mode, a 1% shock gives the benefit correction above, and the correction reverses direction at 2%. With the shock fixed at 1%, draw the routine recruitment rate and mean injury-leave duration independently from uniform distributions spanning 80%–120% of their baseline values, recalculating the shared equilibrium for each sample. The two seeds each give 64 parameter sets (the first 32 in the first batch form a nested subset), with median time corrections of 0.03556 and 0.03605 days. The death correction is the additional deaths in the dynamic model minus the additional deaths in the instantaneous model. The 10th–90th percentile intervals span 0 in both batches. These quantiles describe the range of scenarios examined. Both sets of quantiles apply only to the 1% shock held fixed during sampling. [Scope of sensitivity analysis][sensitivity]
 
 <a id="parameters"></a>
 
-## 数值实现与复现
+## Numerical implementation and reproduction
 
-### 参数与初始化
+### Parameters and initialisation
 
-表 1 在 [Gotham.nb](./Gotham.nb) 的 *Population flows and scenario inputs* 单元生成。每行列出符号、默认值、单位、含义和变动范围，各数值统一归为团队情景输入。来源表按模型机制和数值方法说明文献依据。以下均为虚构情景输入，时间按天计。
+The *Population flows and scenario inputs* cell in [Gotham.nb](./Gotham.nb) generates Table 1. Each row gives the symbol, default value, unit, interpretation and range of variation. All numerical values are scenario inputs set by the team. The source table gives the literature supporting each model mechanism and numerical method. The inputs below describe a fictional scenario, with time measured in days.
 
-| 模块 | 默认输入 |
+| Model component | Default inputs |
 |---|---|
-| 规模和调度 | 满编基准的非警员居民 $N_0=10{,}000$ 人，基准编制 $n_0=100$ 岗。满编起点有 100 人在队，初始队列实验有 99 人在队，两类快照总人数都为 10,100。$u_0=0.35,\ u_1=0.80,\ K=100$ 人，$\tau_d=3$ 天。 |
-| 居民流动 | $j_J=0.00035,\ e=0.02$ 天⁻¹，$a=0.0006$（警员·天）⁻¹，$\tau_I=30$ 天，$r=0.60$。$B_{\max}=3$ 人/天，$K_B=50$ 人。 |
-| 行为与伤休 | 常规／危机的招募乘数和致命比例 $(m_b,f_b)$ 分别为 $(1,0)$、$(0.70,0.05)$。$h_0=0.002,\ h_1=0.004$ 天⁻¹，平均评估期 $\tau=14$ 天。需求权重 $\kappa=0.50$ 警员/活跃者。 |
-| 补员与增长 | 主实验 $p=0$，人事实验 $p=0.10$。入训上限 $c_{\max}=0.5$ 人/天，$\alpha=0.0001$ 天⁻¹，$\tau_{\rm fill}=7$ 天，$\tau_{\rm train}=30$ 天（另比 15、60 天）。$g_y=0,\,0.01,\,0.03$。 |
+| Population and dispatch | The fully staffed reference case has $N_0=10{,}000$ non-police residents and a baseline establishment of $n_0=100$ posts. There are 100 serving officers in the fully staffed initial state and 99 in the initial training-queue experiment. Both initial populations total 10,100. $u_0=0.35,\ u_1=0.80,\ K=100$ people and $\tau_d=3$ days. |
+| Resident flows | $j_J=0.00035,\ e=0.02$ day⁻¹, $a=0.0006$ (officer·day)⁻¹, $\tau_I=30$ days and $r=0.60$. $B_{\max}=3$ people/day and $K_B=50$ people. |
+| Behaviour and injury leave | The recruitment multiplier and fatality fraction $(m_b,f_b)$ are $(1,0)$ under the routine rule and $(0.70,0.05)$ under the crisis rule. $h_0=0.002,\ h_1=0.004$ day⁻¹, and the mean time to assessment is $\tau=14$ days. The demand weight is $\kappa=0.50$ officers per active offender. |
+| Staffing and growth | $p=0$ in the main experiment and $p=0.10$ in the staffing experiment. The training intake cap is $c_{\max}=0.5$ people/day, $\alpha=0.0001$ day⁻¹, $\tau_{\rm fill}=7$ days and $\tau_{\rm train}=30$ days (also compared with 15 and 60 days). $g_y=0,\,0.01,\,0.03$. |
 
-$\gamma=\ln(1+g_y)/365$ 是城市日增长率，$j_b=j_Jm_b$ 是生效的招募率，$\dot C/C$ 是 $C>0$ 时活跃人数的净变化率。若观测到招募流及可招募人数，常规模式中 $m_b=1$，可估计基准率 $j_J$。若只观察危机模式且基准率与乘数均未知，数据仅约束乘积 $j_Jm_b$。受伤风险率 $h(u)$ 近似恒定时，一名持续执勤者在 $\Delta t$ 天内受伤的概率为 $1-\exp[-h(u)\Delta t]$。$\tau_d/\tau$ 和 $\gamma\tau$ 分别描述一次伤休期间的调度和增长时标。
+$\gamma=\ln(1+g_y)/365$ is the daily city growth rate, $j_b=j_Jm_b$ is the effective recruitment rate, and $\dot C/C$ is the net rate of change per active offender when $C>0$. If recruitment flows and the population available for recruitment are observed, the routine regime has $m_b=1$ and the baseline rate $j_J$ can be estimated. If only the crisis regime is observed and both the baseline rate and the multiplier are unknown, the data constrain only the product $j_Jm_b$. When the injury hazard $h(u)$ is approximately constant, the probability that an officer continuously on duty sustains an injury within $\Delta t$ days is $1-\exp[-h(u)\Delta t]$. The ratios $\tau_d/\tau$ and $\gamma\tau$ describe the dispatch and growth time scales, respectively, relative to a spell of injury leave.
 
-### 从人员流量核对方程
+### Checking the equations against the personnel flows
 
-记 $P_{\rm street}=uP$、$u_*(C)=u_0+(u_1-u_0)C/(K+C)$。积分、守恒检查和绘图共用流量定义。比例满足 $r,f_b,p\in[0,1]$ 及 $0<u_0<u_1\le1$，各速率非负，半饱和尺度和各等待时间为正。
+Let $P_{\rm street}=uP$ and $u_*(C)=u_0+(u_1-u_0)C/(K+C)$. Integration, conservation checks and plots use the same flow definitions. The fractions satisfy $r,f_b,p\in[0,1]$ and $0<u_0<u_1\le1$. All rates are non-negative, and all half-saturation scales and waiting times are positive.
 
-| 流量 | 定义与去向（人/天） |
+| Flow | Definition and destination (people/day) |
 |---|---|
-| 居民 | $J=j_Jm_b S$ 从 $S$ 入 $C$，$E=eC$ 从 $C$ 回 $S$。取 $B=B_{\max}C/(K_B+C)$，则 $A=aP_{\rm street}C+(1-f_b)B$ 进入羁押，$F=f_bB$ 进入累计死亡。释放流 $I/\tau_I$ 按比例 $r$、$1-r$ 回到 $S$、$C$。 |
-| 增长和编制 | $G=\gamma N_{\rm ref}$ 进入 $S$，$N_{\rm ref}(t)=N_0e^{\gamma t}$。固定编制取 $M=n_0$，随人口扩编取 $M=n_0N_{\rm ref}/N_0$。 |
-| 伤休和退役 | $Z=uP(h_0+h_1u)$ 从 $P$ 转入 $W$。评估流 $W/\tau$ 中，每日 $R=pW/\tau$ 人转入 $V$，其余返回 $P$。 |
-| 招聘和培训 | $H=\min\{c_{\max},\alpha S,[M-n-T]_+/\tau_{\rm fill}\}$ 从 $S$ 入 $T$，其中 $[x]_+=\max(x,0)$；冻结招聘时 $H=0$。毕业流 $U=T/\tau_{\rm train}$ 从 $T$ 入 $P$。 |
+| Residents | $J=j_Jm_b S$ flows from $S$ to $C$, and $E=eC$ returns from $C$ to $S$. With $B=B_{\max}C/(K_B+C)$, the flow into custody is $A=aP_{\rm street}C+(1-f_b)B$ and the flow into cumulative deaths is $F=f_bB$. The release flow $I/\tau_I$ returns in proportions $r$ and $1-r$ to $S$ and $C$, respectively. |
+| Growth and establishment | $G=\gamma N_{\rm ref}$ enters $S$, where $N_{\rm ref}(t)=N_0e^{\gamma t}$. The fixed establishment is $M=n_0$ and the population-linked establishment is $M=n_0N_{\rm ref}/N_0$. |
+| Injury leave and retirement | $Z=uP(h_0+h_1u)$ moves from $P$ to $W$. Of the assessment flow $W/\tau$, $R=pW/\tau$ people per day move to $V$ and the remainder return to $P$. |
+| Hiring and training | $H=\min\{c_{\max},\alpha S,[M-n-T]_+/\tau_{\rm fill}\}$ moves from $S$ to $T$, where $[x]_+=\max(x,0)$. With hiring frozen, $H=0$. The graduation flow $U=T/\tau_{\rm train}$ moves from $T$ to $P$. |
 
 $$
 \begin{aligned}
@@ -211,51 +211,51 @@ $$
 \end{aligned}
 $$
 
-两阶段实验仍用 $T$ 表示全部在训学员。记 $B_2$ 为其中进入第二阶段的人数，第一阶段为 $T-B_2$。设 $a_2=2/\tau_{\rm train}$，则 $\dot B_2=a_2(T-2B_2)$，$U=a_2 B_2$，$\dot T=H-U$。人口账只计入 $T$ 一次，初值应满足 $0\le B_2(0)\le T(0)$。同均值分布实验令两者均为零；初始队列实验令两者同为零或同为一。在人事账中统一使用实际初态 $n(0)$，$n_0=100$ 则用于设定基准编制及城市人口账。
+In the two-stage experiment, $T$ again denotes all trainees. Let $B_2$ denote the number currently in the second stage, leaving $T-B_2$ in the first stage. Setting $a_2=2/\tau_{\rm train}$ gives $\dot B_2=a_2(T-2B_2)$, $U=a_2 B_2$ and $\dot T=H-U$. The population balance counts $T$ once, and the initial values must satisfy $0\le B_2(0)\le T(0)$. The experiment comparing waiting-time distributions with the same mean sets both initial values to zero. The initial training-queue experiment sets both to zero or both to one. The personnel balance always uses the actual initial headcount $n(0)$, while $n_0=100$ sets the reference establishment and is used in the city population balance.
 
-上式按健康人数 $P$ 与伤员 $W$ 展开；现有动态模型等价地积分 $n,W$ 并取 $P=n-W$。即时组在 $n=n_0,\ p=0$ 时由 $u$ 计算 $W_{\rm inst}=n_0 k\tau/(1+k\tau)$，其中 $k=u(h_0+h_1u)$。对已完成的情景，在逐日和事件时点分别核对人口账与在队人员账。
+The equations above are written in terms of healthy officers $P$ and officers on injury leave $W$. The dynamic model equivalently integrates $n,W$ and calculates $P=n-W$. In the instantaneous model with $n=n_0,\ p=0$, the duty fraction $u$ determines $W_{\rm inst}=n_0 k\tau/(1+k\tau)$, where $k=u(h_0+h_1u)$. For each completed scenario, the population and serving-officer balances are checked at daily intervals and at event times.
 
 $$
 S+C+I+T+V+P+W+D=N_{\rm ref}+n_0,\qquad
 n(t)=n(0)+\int_0^t(U-R)\,ds .
 $$
 
-医疗退役将伤员转入城内居民 $V$，对当日健康人数与累计死亡保持连续。初始满编、无学员、无退役且无扩编时入训流应为零；冻结招聘且 $T(0)=0$ 时，$\dot n=-R$。$\int [M-n]_+dt$ 计尚未到岗的岗位日，包括已被学员预留的岗位。$\int Wdt$ 计伤休人日，医疗退役者在 180 天窗口内留在 $V$，固定角色不进入人口账。
+Medical retirement transfers injured officers to the city resident stock $V$, leaving both the healthy headcount and cumulative deaths continuous at the time of transfer. With full initial staffing, no trainees, no retirements and no expansion, the training intake should be zero. With hiring frozen and $T(0)=0$, $\dot n=-R$. The integral $\int [M-n]_+dt$ counts vacant post-days, including posts reserved by trainees. The integral $\int Wdt$ counts person-days of injury leave. After medical retirement, officers remain in $V$ for the rest of the 180-day window. Fixed characters are excluded from the population balance.
 
 <a id="execute"></a>
 
-### 从初态到可复算的指标
+### Reproducing the outcome measures from the initial state
 
-1. **建立比较起点。** NB §2 对零增长常规模型先求可行平衡，在含伤休系统重复求解。RQ1 的四个运行共享含伤休平衡，随后将给定的居民从 $S$ 转入 $C$。RQ2 在相同人事设置中分别施加或取消额外冲击。缺一岗的队列实验由满编参考快照重新分配一人，为空队列与末阶段有一名学员两组使用同一绝对转移人数。
-2. **定位事件。** 积分前单独判断冲击后的初始模式，积分中以连续表达式定位跨线时刻。行为切换线和计算低控制时长的评价线分别定义。`equilibrium` 和 `controlExposure` 都在异号区间用 `FindRoot[..., Method -> "Brent"]` 定位零点；后者用加密插值网格复核交点，并与默认评价线的积分事件对照。[Brent 原算法][brent] 连续达标的起点与确认日相差整个恢复窗；未失守、到期未确认和指标分母为零均保留各自状态。
-3. **核对边界。** NB §3、§6 检查人口及人事守恒、非负性、关闭新伤后的解析衰减、无须招聘时的零入训，以及提前终止的求解。若控制指数在部分区间未定义，分别读 `knownLowDays` 和 `undefinedDays`，整窗的 `lowDays` 标为缺失。缺口前已确认的恢复仍然可识别。
-4. **定位轨迹。** 保留目录结构，在 Mathematica 的新内核执行 **Evaluation → Evaluate Notebook**。`reportEvidence` 列出对象，`runRegister` 记录各配置。`trainingShapePairs`、`trainingShapeFinePairs` 保存同均值等待分布的默认及加密运行。用 `pipelineDefault[{late,mean,pulse}]` 或 `pipelineFine[{late,mean,pulse}]` 读取期初队列实验。`late` 为 0（空队列）或 1（一名第二阶段学员预留唯一空岗），`mean` 为 15 或 60 天，`pulse` 为 1（有额外冲击）或 0。
-5. **核验结果。** `reviewChecks` 检查人员守恒、两阶段培训、独立求积与精度加密。`companionPlanChecks` 把本计划的证据索引和显示值与同版计算核对。
+1. **Set the starting conditions for each comparison.** NB §2 first finds a feasible equilibrium for the zero-growth routine model and repeats the calculation with injury leave. The four RQ1 runs share the injury-leave equilibrium and then transfer the specified residents from $S$ to $C$. RQ2 applies or omits the extra shock under identical staffing conditions. The initial training-queue experiment reallocates one person from the fully staffed reference snapshot to leave one vacancy. The absolute number transferred is the same for the empty queue and for the queue with one trainee in the final stage.
+2. **Locate events.** Determine the initial regime immediately after the shock before integration, then use continuous expressions to locate threshold crossings during integration. The behavioural switching thresholds and the evaluation threshold for time spent below the control criterion are defined separately. Both `equilibrium` and `controlExposure` locate roots in sign-changing brackets using `FindRoot[..., Method -> "Brent"]`. The latter checks crossings on a finer interpolation grid and compares them with integration events at the default evaluation threshold. [Brent’s original algorithm][brent] The start of a qualifying interval and the confirmation date are separated by the full recovery window. Distinct statuses are retained for runs that never fall below the threshold, recovery that remains unconfirmed at the horizon, and a zero denominator in the measure.
+3. **Check boundary cases.** NB §3 and §6 check the population and personnel balances, non-negativity, analytical decay when new injuries are switched off, zero intake when recruitment is unnecessary, and early solver termination. If the control index is undefined for part of an interval, read `knownLowDays` and `undefinedDays` separately. The full-window `lowDays` is marked as missing. A recovery confirmed before the gap remains identifiable.
+4. **Locate the trajectories.** Keep the directory structure and choose **Evaluation → Evaluate Notebook** in a fresh Mathematica kernel. `reportEvidence` lists the objects, and `runRegister` records the configurations. `trainingShapePairs` and `trainingShapeFinePairs` store the default and refined runs for the waiting-time distributions with the same mean. Use `pipelineDefault[{late,mean,pulse}]` or `pipelineFine[{late,mean,pulse}]` to retrieve the initial training-queue experiment. The value of `late` is 0 (empty queue) or 1 (one second-stage trainee reserves the only vacancy), `mean` is 15 or 60 days, and `pulse` is 1 (extra shock) or 0.
+5. **Verify the results.** `reviewChecks` checks personnel conservation, two-stage training, independent quadrature and numerical refinement. `companionPlanChecks` checks the evidence index and displayed values in this plan against the calculations from the same revision.
 
-NB §3 的 `baselineAggregate` 核对合计人数的解析轨迹。NB §4 的 `staffingBurdenTiming` 给出确认前后及全窗的累计差值。NB §6 的 `commonStaffingTargets`、`staffingPolicyCrossings`、`policyRefinementContrast` 分别给出共同编制下的空缺、招聘曲线交点和四条政策轨迹的加密对照。四条轨迹共同加密时，默认评价线下 RQ1 的时间修正仅变化约 0.0044 秒。
+In NB §3, `baselineAggregate` checks the analytical trajectory for the combined headcount. In NB §4, `staffingBurdenTiming` gives cumulative differences before and after confirmation and over the full window. In NB §6, `commonStaffingTargets`, `staffingPolicyCrossings` and `policyRefinementContrast` give the vacancy burden under a common establishment, the crossings of the hiring-policy curves, and the refinement comparison across all four policy trajectories, respectively. Refining all four trajectories together changes the RQ1 time correction at the default evaluation threshold by only about 0.0044 seconds.
 
 <a id="sensitivity"></a>
 
-### 分岔、敏感性与数值误差的证据
+### Evidence on bifurcation, sensitivity and numerical error
 
-- **调度时标与局部稳定性。** 在零增长、全员健康、始终常规的最小模型中，平衡的约化坐标是街面活跃人数、在押人数和实际执勤比例。以 $d=1/\tau_d$ 为控制参数，`dispatchCertificate` 从约化雅可比得到三次特征多项式，并检查 $a_1,a_2,a_3>0$ 与 $a_1a_2>a_3$。其他输入固定时，对所有 $d>0$ 均局部稳定；在这条参数路径上没有局部失稳。允许行为切换的模型用事件轨迹表述。[Boyd，EE102 讲义 13，标为 13–26 的幻灯片][boyd]
-- **初值与参数。** 冲击比例 0.5%、1%、2% 用于检验初始转移量，四组匹配的政策和伤休条件共享冲击前平衡。种子 731 和 2026 各取 64 个参数样本，共 512 条政策轨迹；首批前 32 个样本构成嵌套检验。每个样本先计算政策差与模型间修正，再汇总中位数、第 10–90 百分位、未触发与完成情况。模拟分位数刻画指定情景的变异。[集合设计的解释边界][sensitivity]
-- **时间窗。** `windowTable` 交叉比较 90、180、365 天的观察期以及 7、14、28 天的确认窗。在零增长动态危机轨迹中，连续达标区间都从约第 8.284 天开始；确认日等于该起点加对应窗口。人口增长并允许医疗退役的 RQ2 情景则于第 22.34 天确认。
-- **数值精度与成本。** 在固定负荷解析伤休解上，90 天标量 Fehlberg 4(5) 把绝对容差从 $10^{-5}$ 收紧到 $10^{-8}$ 人。各接受步端点上对照解析解的最大全局误差从 $2.76\times10^{-6}$ 降到 $3.62\times10^{-9}$ 人，右端求值从 102 次增至 354 次。由同一组 Fehlberg 系数计算稳定函数，对两次运行中每个已接受的步长求扰动放大因子，其绝对值最大分别为 0.86231、0.93641，均小于 1。这说明该固定负荷子问题在这两组已接受步长上逐步衰减。完整切换系统使用 `NDSolveValue` 和事件定位，内部积分算法由 Wolfram 自动选择。在典型与近触发情景下分别比较最大步长 0.5／0.25 天、精度目标 9／10；所检低控制时长差小于 $2\times10^{-8}$ 天。在四条不同人事轨迹上，对空岗数独立求积与累计状态核对，并将最大步长减半、误差目标从 9 提高到 10。含冲击减去零冲击的半年岗位日差变动小于 $4\times10^{-8}$ 岗位日，60 天对 15 天培训的低控制时间差变动小于 $4\times10^{-7}$ 分钟。这些量衡量数值设置的影响；模型参数的不确定性另由集合实验描述。[Fehlberg 原报告](https://ntrs.nasa.gov/citations/19690021375) · [事件定位方法][events] · [Wolfram NDSolveValue](https://reference.wolfram.com/language/ref/NDSolveValue.html)
+- **Dispatch time scale and local stability.** In the minimal model with zero growth, all officers healthy and routine behaviour throughout, the reduced equilibrium coordinates are the number of active offenders, the number in custody and the actual duty fraction. Taking $d=1/\tau_d$ as the control parameter, `dispatchCertificate` derives the cubic characteristic polynomial from the reduced Jacobian and checks $a_1,a_2,a_3>0$ and $a_1a_2>a_3$. Holding the other inputs fixed, the equilibrium is locally stable for every $d>0$, with no loss of local stability along this parameter path. Trajectories with recorded events describe the model that permits behavioural switching. [Boyd, EE102 Lecture 13, slide labelled 13–26][boyd]
+- **Initial conditions and parameters.** Shock fractions of 0.5%, 1% and 2% test the size of the initial transfer. The four matched combinations of policy and injury-leave representation share a pre-shock equilibrium. Seeds 731 and 2026 each provide 64 parameter draws, giving 512 policy trajectories. The first 32 draws from the first batch form a nested check. For each draw, calculate the policy differences and the corrections between models, then summarise the median, the 10th and 90th percentiles, cases in which the crisis rule was never triggered, and completion status. The simulation quantiles describe variation within the specified scenarios. [Scope of inference from the ensemble design][sensitivity]
+- **Time windows.** `windowTable` crosses observation horizons of 90, 180 and 365 days with confirmation windows of 7, 14 and 28 days. On the zero-growth, dynamic-leave crisis trajectory, the qualifying intervals all begin at about day 8.284. The confirmation date is that starting day plus the corresponding window. In the RQ2 scenario with population growth and medical retirement, recovery is confirmed on day 22.34.
+- **Numerical accuracy and cost.** For the fixed-duty injury-leave problem with an analytical solution, the 90-day scalar Fehlberg 4(5) calculation tightens the absolute tolerance from $10^{-5}$ to $10^{-8}$ people. The maximum global error against the analytical solution at accepted step endpoints falls from $2.76\times10^{-6}$ to $3.62\times10^{-9}$ people, while the number of right-hand-side evaluations rises from 102 to 354. The same Fehlberg coefficients give the stability function used to calculate the perturbation amplification factor at every accepted step size in both runs. Its maximum absolute values are 0.86231 and 0.93641, respectively, both below 1. This shows step-by-step decay for the fixed-duty subproblem at the accepted step sizes in both runs. The full switching system uses `NDSolveValue` with event location, and Wolfram selects the internal integration method automatically. For both typical and near-trigger scenarios, the comparison uses maximum step sizes of 0.5 and 0.25 days and accuracy goals of 9 and 10. The differences in time below the control criterion are less than $2\times10^{-8}$ days in the cases checked. For four distinct staffing trajectories, independent quadrature of vacancies is checked against the cumulative state, and the maximum step size is halved with the error goal raised from 9 to 10. The six-month difference in vacant post-days between the shocked and zero-shock runs changes by less than $4\times10^{-8}$ post-days. The difference in low-control time for 60 versus 15 days of training changes by less than $4\times10^{-7}$ minutes. These comparisons measure the influence of the numerical settings. The ensemble experiment characterises uncertainty in the model parameters separately. [Fehlberg’s original report](https://ntrs.nasa.gov/citations/19690021375) · [Event location][events] · [Wolfram NDSolveValue](https://reference.wolfram.com/language/ref/NDSolveValue.html)
 
 <a id="sources"></a>
 
-## 背景资料与引用位置
+## Background sources and where they are used
 
-| 出处 | 能支撑的判断与适用边界 |
+| Source | What it supports and limits of applicability |
 |---|---|
-| 《Gotham Central》与 DC 对 Batman 的设定说明 | 漫画以城市警局为叙事主体。第 0 天额外转移与危机规则均为研究者定义的虚构反事实。[出版社简介][dc] · [角色设定][dccode] |
-| Kwofie、Dogbatsey、Moore（2023），图 1、式 (1)–(4)；Holling（1959） | 前者提供活跃、羁押和释放分舱的先例；后者提供有限容量的饱和函数类比。本项目重设招募规则、状态、参数与单位。[犯罪分舱研究][crime] · [饱和响应][holling] |
-| NYC Mayor’s Management Report，FY2023，印刷页 62、447–448 | 制服人员预算编制 35,030，实有 33,797，相差 1,233 人。因公受伤缺勤占有薪排定工时 1.08%。前者是人数快照，后者是财年工时比例；两项用于说明为什么区分岗位、在队和缺勤。估计每次伤休的持续时间和退役概率仍需个案起止及评估结局。[人员原表及脚注 2][nycstaff] · [缺勤表、分母与定义][nycabsence] |
-| Violanti 等（2013）、Crawford 与 Disney（2014）、Merrick 等（2023） | 419 名警员的排班与伤假资料支持持续离岗的建模。英格兰与威尔士的医疗退役研究说明评估后离队有制度背景。Merrick 等的研究对象为西澳学员，方法部分记载其学院学制为六个月。Gotham 将 15、30、60 天定义为合成情景中入训到到岗的有效等待均值；14 天评估均值及 10% 退役比例也由团队设定。确定真实等待及中途退出需逐人的入训、结业、退出和首次到岗日期。[伤休记录][leave] · [退役研究][retire] · [培训研究，Methods/Setting][train] · [串联阶段模型][chain] |
-| 动力系统、数值积分与事件处理 | 近邻轨迹、三阶 Routh–Hurwitz 判据、混合系统、嵌入式 RK 与事件定位分别支撑局部稳定性和求解核查。Brent（1971）给出有界异号区间求根算法，Boyd 的 EE102 讲义 13 标为 13–26 的幻灯片列出三阶系数的稳定性条件。全市情景曲线及数值结论来自配套 notebook。[Boyd 三阶判据][boyd] · [Brent 括区间求根][brent] · [NIST DLMF §3.5(v) 高斯求积][gauss] · [混合动力系统][hybrid] · [Wolfram WhenEvent](https://reference.wolfram.com/language/ref/WhenEvent.html) |
+| *Gotham Central* and DC’s account of Batman | The comic centres on the city police department. The extra transfer on day 0 and the crisis rule are fictional counterfactuals defined by the researchers. [Publisher’s description][dc] · [Character background][dccode] |
+| Kwofie, Dogbatsey and Moore (2023), Figure 1 and equations (1)–(4), and Holling (1959) | The former provides a precedent for compartments and flows describing active crime, custody and release. The latter supplies the finite-capacity analogy for the saturating response. This project defines its own recruitment rule, states, parameters and units. [Compartmental study of crime][crime] · [Saturating response][holling] |
+| NYC Mayor’s Management Report, FY2023, printed pages 62 and 447–448 | The budgeted uniformed establishment was 35,030 and the actual headcount was 33,797, a gap of 1,233 officers. Absence due to injury on duty accounted for 1.08% of paid scheduled hours. The staffing figures are headcounts at a point in time, while the absence figure is a proportion of hours over the fiscal year. They motivate the distinction between posts, serving officers and absences. Estimating the duration of each spell of injury leave and the probability of retirement still requires individual start and end dates and assessment outcomes. [Original staffing table and footnote 2][nycstaff] · [Absence table, denominator and definition][nycabsence] |
+| Violanti et al. (2013), Crawford and Disney (2014), and Merrick et al. (2023) | Shift and sick-leave records for 419 officers support modelling sustained absence. Research on medical retirement in England and Wales gives the institutional context for leaving the service after assessment. Merrick et al. studied Western Australian trainees. Their methods section records a six-month academy programme. Gotham uses 15, 30 and 60 days as mean effective waiting times from training intake to taking up a post in synthetic scenarios. The team also set the mean assessment time of 14 days and the retirement fraction of 10%. Establishing actual waiting times and attrition requires individual dates of entry into training, graduation, withdrawal and taking up a first post. [Injury-leave records][leave] · [Retirement study][retire] · [Training study, Methods/Setting][train] · [Serial-stage model][chain] |
+| Dynamical systems, numerical integration and event handling | Neighbouring trajectories, the cubic Routh–Hurwitz criterion, hybrid systems, embedded Runge–Kutta methods and event location support the local stability analysis and numerical checks. Brent (1971) gives a root-finding algorithm for a bounded interval with opposite signs at its endpoints. In Boyd’s EE102 Lecture 13, the slide labelled 13–26 gives the stability conditions on the coefficients of a cubic. The citywide scenario curves and numerical findings come from the companion notebook. [Boyd’s cubic criterion][boyd] · [Brent’s bracketed root-finding algorithm][brent] · [NIST DLMF §3.5(v) on Gaussian quadrature][gauss] · [Hybrid dynamical systems][hybrid] · [Wolfram WhenEvent](https://reference.wolfram.com/language/ref/WhenEvent.html) |
 
-两问的现实外推共用一条限制。本研究没有用观测轨迹估计 Gotham 参数或用独立城市数据验证干预效果。要检验实际警务中的预测，需要同一时期的岗位与在队人数、逐人伤休及评估结局、学员入训及首次部署日期。一次缺勤快照只能提供特定时点的存量。
+Both research questions share a limit on extrapolation to real settings. The study did not estimate Gotham’s parameters from observed trajectories or validate intervention effects against independent city data. Testing predictions for real policing would require contemporaneous figures for posts and serving officers, individual injury-leave records and assessment outcomes, and dates of training intake and first deployment. A single absence snapshot gives only the stock at one point in time.
 
 [dc]: https://www.dc.com/graphic-novels/gotham-central-2003/gotham-central-book-one-in-the-line-of-duty
 [dccode]: https://www.dc.com/blog/2022/03/02/why-batman-doesnt-kill

@@ -2,7 +2,7 @@
 
 Can street control recover while police posts are still vacant? This Wolfram Mathematica project follows a fictional city for 180 days after 1% of its ordinary residents enter active crime on day zero. The model tracks street activity, patrol deployment, injury leave, recruitment and training.
 
-[Open the Mathematica notebook](./Gotham.nb) · [Read the research plan (中文)](./GOTHAM_PROJECT_PLAN.md)
+[Open the Mathematica notebook](./Gotham.nb) · [Read the research plan (English)](./GOTHAM_PROJECT_PLAN.md)
 
 Injury leave reduces the healthy pool while the officer retains a post. Medical retirement creates a vacancy, and a trainee can reserve that vacancy weeks before becoming available for deployment.
 
