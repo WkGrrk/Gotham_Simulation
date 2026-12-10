@@ -22,3 +22,9 @@ To save the staffing comparison after evaluation, run this cell. The two main pa
 ```wl
 exportStaffingReportFigure[FileNameJoin[{NotebookDirectory[], "figures", "staffing.png"}]]
 ```
+
+## Contributors (2)
+
+<a href="https://github.com/WkGrrk"><img src="https://avatars.githubusercontent.com/u/116031600?s=64" width="32" height="32" align="middle" alt=""> <strong>WkGrrk</strong></a>
+
+<a href="https://github.com/FrankLiu20233"><img src="https://avatars.githubusercontent.com/u/147918108?s=64" width="32" height="32" align="middle" alt=""> <strong>FrankLiu20233</strong></a>
